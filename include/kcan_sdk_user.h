@@ -30,7 +30,7 @@ struct JointState {
 
 class KCAN_SDK_USER_API KcanUserSDK {
 public:
-  explicit KcanUserSDK(int joint_count = 7);
+  explicit KcanUserSDK(int joint_count = 6);  // arm joints; the gripper (node 7) is not counted
   ~KcanUserSDK();
   bool connect(const std::string& robot_ip, int remote_port, int local_port);
   void disconnect();
@@ -40,6 +40,9 @@ public:
   bool send_stop(uint8_t node_id = 0x00);
   bool send_joint_command(const std::vector<float>& commands);
   std::vector<JointState> get_joint_states() const;
+
+  bool send_gripper_command(float opening);  // 0.0 closed .. 1.0 fully open (82.8 mm)
+  JointState get_gripper_state() const;      // position [mm], velocity [mm/s], torque [Nm]
 
 private:
     struct Impl;

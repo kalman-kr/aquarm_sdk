@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(aquarm_sdk VERSION 1.1.0 LANGUAGES CXX)
+project(aquarm_sdk VERSION 1.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,7 +22,7 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/example/cpp)
   find_package(Threads REQUIRED)
   add_library(kcan_sdk_user SHARED IMPORTED)
   set_target_properties(kcan_sdk_user PROPERTIES
-    IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/lib/libkalman_kcan_user.so.7.0.3"
+    IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/lib/libkalman_kcan_user.so.7.1.0"
     INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
   )
   target_link_libraries(kcan_sdk_user INTERFACE Threads::Threads)
@@ -34,7 +34,10 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/example/cpp)
 
   add_executable(joint_kcan example/cpp/joint_kcan.cpp)
   target_link_libraries(joint_kcan PRIVATE kcan_sdk_user)
-  set_target_properties(ik_kcan joint_kcan PROPERTIES BUILD_RPATH "\$ORIGIN/../lib")
+
+  add_executable(gripper_kcan example/cpp/gripper_kcan.cpp)
+  target_link_libraries(gripper_kcan PRIVATE kcan_sdk_user)
+  set_target_properties(ik_kcan joint_kcan gripper_kcan PROPERTIES BUILD_RPATH "\$ORIGIN/../lib")
 endif()
 
 # Tests

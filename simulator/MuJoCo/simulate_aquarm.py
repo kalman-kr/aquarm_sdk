@@ -11,7 +11,7 @@ import mujoco.viewer
 
 HERE = Path(__file__).resolve().parent
 XML = HERE /  "aquarm_origin_with_gripper.xml"
-DEFAULT_GRIPPER_COMMAND = 0.0
+DEFAULT_GRIPPER_COMMAND = 0.0  # 0.0 closed .. 1.0 fully open (82.8 mm)
 
 
 def parse_args() -> argparse.Namespace:
@@ -45,7 +45,8 @@ def apply_default_gripper_ctrl(model: mujoco.MjModel, data: mujoco.MjData) -> No
     if actuator_id < 0:
         return
 
-    q = DEFAULT_GRIPPER_COMMAND / 22.0
+    # Affine actuator settles where gain * ctrl + bias1 * q = 0
+    q = model.actuator_gainprm[actuator_id][0] / -model.actuator_biasprm[actuator_id][1] * DEFAULT_GRIPPER_COMMAND
     set_joint_position(model, data, "gripper_joint1", q)
     for joint_name, multiplier in {
         "gripper_joint2": 1.0,

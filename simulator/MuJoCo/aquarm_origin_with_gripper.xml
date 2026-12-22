@@ -209,7 +209,8 @@
     <position name="act_joint4" joint="joint4" kp="500" dampratio="1" forcerange="-54 54" ctrllimited="true" ctrlrange="-3.1416 3.1416"/>
     <position name="act_joint5" joint="joint5" kp="500" dampratio="1" forcerange="-54 54" ctrllimited="true" ctrlrange="-3.1416 3.1416"/>
     <position name="act_joint6" joint="joint6" kp="500" dampratio="1" forcerange="-54 54" ctrllimited="true" ctrlrange="-3.1416 3.1416"/>
-    <general name="act_gripper_joint1" joint="gripper_joint1" biastype="affine" ctrllimited="true" ctrlrange="0 3.14" forcerange="-10 10" gainprm="50 0 0" biasprm="0 -100 -10"/>
+    <!-- ctrl 0.0 closed .. 1.0 fully open (82.8 mm, same as send_gripper_command): target q = 0.8537 * ctrl -->
+    <general name="act_gripper_joint1" joint="gripper_joint1" biastype="affine" ctrllimited="true" ctrlrange="0 1" forcerange="-10 10" gainprm="85.37 0 0" biasprm="0 -100 -10"/>
   </actuator>
   <equality>
     <joint name="gripper_mimic_joint2" joint1="gripper_joint2" joint2="gripper_joint1" polycoef="0 1 0 0 0"/>
