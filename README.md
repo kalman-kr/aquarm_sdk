@@ -89,7 +89,6 @@ target_link_libraries(my_app PRIVATE aquarm_sdk)
 ## Notes
 
 - The minimum SYNC period is 2 ms.
-- The gripper is node 7. Keep `joint_count` at 6 and call `send_operational(7, period)` before `send_gripper_command()`; with the arm, call it after `send_operational(0, period)`.
-- Arm and gripper targets go out in one frame: `send_joint_command()` keeps the last gripper target, and `send_gripper_command()` keeps the last arm targets. Before its first command, each side holds its current position, so wait ~100 ms after `send_operational()` for the feedback to arrive.
+- The gripper is node 7. Keep `joint_count` at 6 and call `send_operational(7, period)` before `send_gripper_command()`.
 - `send_stop()` turns off the motor output, so the motors stop holding their position: the arm can drop under gravity and the gripper lets go of what it holds. 
 - Do not use `-mavx` or `-march=native`. They change Eigen's alignment and conflict with the prebuilt `libkalman_ik.so.<version>`.
